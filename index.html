@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243e">
+<title>Не курю</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Не курю">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый тренер-друг, коротко и по делу, без морали
+   IDEA: дыхательный круг — кольцо-«вдох», которое наполняется до следующей отметки
+   PICTURE: большое кольцо с живым таймером в центре, занимает первый экран
+   COLOUR and TYPE: глубокий ночной синий + свежий воздух (небесный) + коралловый акцент; Unbounded для цифр, Manrope для текста
+   LAYOUT: одна колонка под телефон: таймер → кнопки → экономия → лестница отметок → настройки */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5fb,#0b1626);--card:light-dark(#ffffff,#12233a);--ink:light-dark(#10243e,#e8f1fa);
+--mute:light-dark(#5b6e85,#8ea3bb);--sky:light-dark(#4fb3e8,#5cc2f2);--deep:#10243e;--acc:#ff6b4a;--line:light-dark(#d6e3ef,#20344f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 48px}
+.hero{background:var(--deep);color:#e8f1fa;margin:0 -18px;padding:22px 18px 30px;border-radius:0 0 32px 32px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;text-align:start}
+h1{font:700 22px/1.05 Unbounded,sans-serif;margin:0}
+.bell{background:#ffffff14;border:1px solid #ffffff2a;color:#e8f1fa;border-radius:22px;height:44px;padding:0 14px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.bell.on{background:var(--sky);color:var(--deep);border-color:var(--sky)}
+.ring{position:relative;width:min(78vw,330px);aspect-ratio:1;margin:22px auto 8px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
+.big{font:700 clamp(40px,13vw,58px)/1 Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.sub{font:500 clamp(16px,4.6vw,20px)/1.2 Unbounded,sans-serif;color:#9fd6f3;white-space:nowrap}
+.lbl{font-size:14px;color:#a9bdd3}
+.next{font-size:15px;color:#c9daea;margin:6px 0 18px}
+.next b{color:#fff}
+.btn{appearance:none;border:0;border-radius:16px;min-height:54px;padding:0 22px;font:700 17px Manrope,sans-serif;cursor:pointer;width:100%}
+.go{background:var(--acc);color:#fff;box-shadow:0 8px 24px #ff6b4a55}
+.ghost{background:transparent;color:#c9daea;border:1px solid #ffffff33;margin-top:10px;min-height:46px;font-size:15px}
+.btn:focus-visible,.bell:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.past{display:block;font-size:14px;color:#a9bdd3;margin-top:12px}
+.past input{margin-top:6px;width:100%;background:#ffffff12;color:#fff;border:1px solid #ffffff33}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.st{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;border:1px solid var(--line)}
+.st b{display:block;font:700 clamp(17px,5vw,22px)/1.1 Unbounded,sans-serif;white-space:nowrap}
+.st span{font-size:13px;color:var(--mute)}
+h2{font:700 18px/1.1 Unbounded,sans-serif;margin:28px 0 12px}
+.ms{list-style:none;margin:0;padding:0;position:relative}
+.ms li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center}
+.ms li.done .dot{background:var(--sky);border-color:var(--sky)}
+.ms li.done .dot::after{content:"";width:9px;height:5px;border:solid var(--deep);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.ms li.cur .dot{border-color:var(--acc)}
+.ms h3{margin:0;font:700 16px/1.3 Manrope,sans-serif}
+.ms p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ms .t{font-size:14px;color:var(--mute);white-space:nowrap;text-align:end}
+.ms li:not(.done) h3{color:var(--mute)}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.set label{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:10px;font-size:15px}
+input{font:16px Manrope,sans-serif;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.best{font-size:14px;color:#a9bdd3;margin-top:12px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);width:min(92vw,440px);background:var(--card);color:var(--ink);
+border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px #0004;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);z-index:9}
+.toast.show{transform:translate(-50%,0)}
+.toast b{display:block;font:700 16px/1.25 Unbounded,sans-serif;margin-bottom:4px}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:20px;z-index:8}
+.modal.show{display:grid}
+.box{background:var(--card);border-radius:22px;padding:22px;max-width:380px;width:100%}
+.box h3{font:700 19px/1.2 Unbounded,sans-serif;margin:0 0 8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.plain{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+@keyframes breathe{50%{opacity:.55}}
+.glow{animation:breathe 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<script type="application/json" id="st">{"start":null,"perDay":20,"perPack":20,"price":250,"best":0,"notified":[],"ts":0}</script>
+<div class="wrap">
+  <section class="hero">
+    <div class="top"><h1>Не курю</h1><button class="bell" id="bell" type="button">Уведомления</button></div>
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#ffffff14" stroke-width="14"/>
+        <circle class="glow" cx="100" cy="100" r="88" fill="none" stroke="#5cc2f2" stroke-opacity=".25" stroke-width="22" id="halo" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#5cc2f2" stroke-width="14" id="arc" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/>
+      </svg>
+      <div class="in" aria-live="off">
+        <div class="lbl" id="lbl">без сигарет</div>
+        <div class="big" id="big">0 д</div>
+        <div class="sub" id="sub">00:00:00</div>
+      </div>
+    </div>
+    <div class="next" id="next">Нажми старт, когда выкинешь последнюю пачку.</div>
+    <div id="ctl"></div>
+    <div class="best" id="best"></div>
+  </section>
+
+  <div class="stats">
+    <div class="st"><b id="sCig">0</b><span>сигарет не выкурено</span></div>
+    <div class="st"><b id="sMoney">0 ₽</b><span>сэкономлено</span></div>
+    <div class="st"><b id="sLife">0 ч</b><span>жизни сбережено*</span></div>
+  </div>
+
+  <h2>Отметки</h2>
+  <ul class="ms" id="ms"></ul>
+  <p class="note">*Грубая оценка популярных подсчётов: около 11 минут на сигарету. Пункты про здоровье — общие ориентиры, у всех по-разному.</p>
+
+  <h2>Настройки</h2>
+  <div class="set">
+    <label for="iDay">Сигарет в день было<input id="iDay" type="number" min="1" max="100" inputmode="numeric"></label>
+    <label for="iPack">Сигарет в пачке<input id="iPack" type="number" min="1" max="50" inputmode="numeric"></label>
+    <label for="iPrice">Цена пачки, ₽<input id="iPrice" type="number" min="1" inputmode="decimal"></label>
+  </div>
+  <p class="note" id="nNote">Уведомления приходят, пока приложение открыто (можно свернуть вкладку). Если оно было закрыто, все поздравления, которые ты пропустил, покажутся при следующем открытии.</p>
+</div>
+
+<div class="toast" id="toast" role="status"><b id="tT"></b><span id="tB"></span></div>
+<div class="modal" id="modal"><div class="box">
+  <h3>Сорвался?</h3><p>Бывает у всех. Счётчик начнётся заново, рекорд сохранится. Главное — попробовать снова.</p>
+  <div class="row"><button class="btn plain" id="mNo" type="button">Отмена</button><button class="btn go" id="mYes" type="button">Сбросить</button></div>
+</div></div>
+
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const MIN=6e4,H=36e5,D=864e5;
+const MS=[
+ {id:'m20',t:20*MIN,n:'20 минут',h:'Пульс и давление начинают приходить в норму.',c:'Первые 20 минут позади. Хорошее начало!'},
+ {id:'h1',t:H,n:'1 час',h:'Самый первый рубеж. Тяга — это волна, она проходит.',c:'Целый час без сигарет. Ты молодец!'},
+ {id:'h8',t:8*H,n:'8 часов',h:'Угарного газа в крови становится заметно меньше.',c:'8 часов! Кровь уже чище, чем утром.'},
+ {id:'d1',t:D,n:'1 день',h:'Сутки — то, что многие так и не проходят.',c:'Целые сутки без сигарет! Это реально круто.'},
+ {id:'d2',t:2*D,n:'2 дня',h:'Вкус и запахи начинают возвращаться.',c:'48 часов! Обрати внимание, как пахнет кофе.'},
+ {id:'d3',t:3*D,n:'3 дня',h:'Пик ломки обычно позади, дальше легче.',c:'3 дня! Самое тяжёлое уже за спиной.'},
+ {id:'w1',t:7*D,n:'1 неделя',h:'Мозг привыкает жить без никотина.',c:'Неделя без сигарет! Ты сильнее привычки.'},
+ {id:'w2',t:14*D,n:'2 недели',h:'Дышать и ходить по лестнице заметно легче.',c:'Две недели! Чувствуешь, как дышится?'},
+ {id:'mo1',t:30*D,n:'1 месяц',h:'Кашель и одышка обычно уменьшаются.',c:'Месяц! Посчитай, сколько денег осталось в кармане.'},
+ {id:'mo3',t:91*D,n:'3 месяца',h:'Кровообращение и лёгкие заметно в лучшей форме.',c:'3 месяца — это уже новый образ жизни.'},
+ {id:'mo6',t:182*D,n:'Полгода',h:'Тяга бывает редко и слабо.',c:'Полгода без сигарет! Огромное достижение.'},
+ {id:'y1',t:365*D,n:'1 год',h:'Риск болезней сердца заметно ниже, чем у курящих.',c:'ГОД без сигарет! Ты сделал это. Гордись собой.'}
+];
+const $=id=>document.getElementById(id);
+const def=JSON.parse($('st').textContent);
+let S=def;
+try{const l=JSON.parse(localStorage.getItem('quit-state')||'null');if(l&&(l.ts||0)>=(S.ts||0))S={...def,...l}}catch(e){}
+let art=null;
+if(window.claude&&claude.use)claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+
+function save(share){
+  S.ts=Date.now();
+  try{localStorage.setItem('quit-state',JSON.stringify(S))}catch(e){}
+  if(share&&art){
+    const json=JSON.stringify(S).replace(/</g,'\\u003c');
+    const html=SRC.replace(/(<script type="application\/json" id="st">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+    art.publish(html).catch(()=>{});
+  }
+}
+const pad=n=>String(n).padStart(2,'0');
+const fmtN=n=>Math.floor(n).toLocaleString('ru-RU');
+function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m==1?a:c}
+function dur(ms){
+  const d=Math.floor(ms/D),h=Math.floor(ms%D/H),m=Math.floor(ms%H/MIN);
+  if(d)return d+' '+plural(d,'день','дня','дней')+(h?' '+h+' ч':'');
+  if(h)return h+' ч'+(m?' '+m+' мин':'');
+  return Math.max(1,m)+' мин';
+}
+
+function ctl(){
+  const c=$('ctl');
+  if(S.start){
+    c.innerHTML='<button class="btn ghost" id="bReset" type="button">Сорвался — начать заново</button>';
+    $('bReset').onclick=()=>$('modal').classList.add('show');
+  }else{
+    const now=new Date(Date.now()-new Date().getTimezoneOffset()*MIN).toISOString().slice(0,16);
+    c.innerHTML='<button class="btn go" id="bGo" type="button">Старт — я больше не курю</button>'+
+      '<label class="past" for="iPast">Бросил раньше? Укажи когда:<input id="iPast" type="datetime-local" max="'+now+'"></label>';
+    $('bGo').onclick=()=>{
+      const v=$('iPast').value,t=v?new Date(v).getTime():Date.now();
+      S.start=Math.min(t,Date.now());
+      S.notified=MS.filter(m=>Date.now()-S.start>=m.t).map(m=>m.id);
+      save(true);ctl();tick();
+      toast('Поехали!','Счётчик запущен. Первое поздравление — через '+dur(nextM(Date.now()-S.start).t-(Date.now()-S.start))+'.');
+    };
+  }
+  $('best').textContent=S.best?'Рекорд: '+dur(S.best):'';
+}
+$('mNo').onclick=()=>$('modal').classList.remove('show');
+$('mYes').onclick=()=>{
+  const e=Date.now()-S.start;if(e>S.best)S.best=e;
+  S.start=null;S.notified=[];save(true);$('modal').classList.remove('show');ctl();tick();
+};
+
+const nextM=e=>MS.find(m=>m.t>e)||null;
+function renderMs(e){
+  const nx=S.start?nextM(e):null;
+  $('ms').innerHTML=MS.map(m=>{
+    const done=S.start&&e>=m.t,cur=nx&&nx.id==m.id;
+    const tt=done?'✓ '+new Date(S.start+m.t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):cur?'через '+dur(m.t-e):'';
+    return '<li class="'+(done?'done':cur?'cur':'')+'"><span class="dot"></span><div><h3>'+m.n+'</h3><p>'+m.h+'</p></div><span class="t">'+tt+'</span></li>';
+  }).join('');
+}
+
+let lastMsKey='';
+function tick(){
+  const e=S.start?Date.now()-S.start:0;
+  const d=Math.floor(e/D);
+  $('big').textContent=d+' '+plural(d,'день','дня','дней');
+  $('sub').textContent=pad(Math.floor(e%D/H))+':'+pad(Math.floor(e%H/MIN))+':'+pad(Math.floor(e%MIN/1e3));
+  $('lbl').textContent=S.start?'без сигарет':'таймер не запущен';
+  const nx=S.start?nextM(e):null,prev=nx?[...MS].reverse().find(m=>m.t<=e):null;
+  const p=!S.start?0:nx?(e-(prev?prev.t:0))/(nx.t-(prev?prev.t:0)):1;
+  const off=553*(1-Math.min(1,Math.max(0,p)));
+  $('arc').setAttribute('stroke-dashoffset',off);$('halo').setAttribute('stroke-dashoffset',off);
+  if(S.start)$('next').innerHTML=nx?'До отметки <b>'+nx.n+'</b> — '+dur(nx.t-e):'<b>Все отметки взяты.</b> Легенда.';
+  else $('next').textContent='Нажми старт, когда выкинешь последнюю пачку.';
+  const cig=e/D*S.perDay;
+  $('sCig').textContent=fmtN(cig);
+  $('sMoney').textContent=fmtN(cig/S.perPack*S.price)+' ₽';
+  const life=cig*11;
+  $('sLife').textContent=life<60*24?fmtN(life/60)+' ч':fmtN(life/1440)+' д';
+  const key=(nx?nx.id:'end')+'|'+Math.floor(e/MIN);
+  if(key!==lastMsKey){lastMsKey=key;renderMs(e)}
+  if(S.start){
+    const fresh=MS.filter(m=>e>=m.t&&!S.notified.includes(m.id));
+    if(fresh.length){
+      fresh.forEach(m=>S.notified.push(m.id));save(false);
+      const m=fresh[fresh.length-1];
+      const title=fresh.length>1?'Пока тебя не было: '+m.n+'!':m.n+' без сигарет!';
+      notify(title,m.c);
+    }
+  }
+}
+
+let tq=[],tBusy=false;
+function toast(t,b){tq.push([t,b]);if(!tBusy)nextToast()}
+function nextToast(){
+  const x=tq.shift();if(!x){tBusy=false;return}
+  tBusy=true;$('tT').textContent=x[0];$('tB').textContent=x[1];
+  const el=$('toast');el.classList.add('show');
+  setTimeout(()=>{el.classList.remove('show');setTimeout(nextToast,500)},5500);
+}
+function notify(t,b){
+  toast(t,b);
+  try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}
+  try{if('Notification'in window&&Notification.permission==='granted'){
+    if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'quit-'+Date.now(),vibrate:[120,80,120]})).catch(()=>{try{new Notification(t,{body:b})}catch(e){}});
+    else new Notification(t,{body:b});
+  }}catch(e){}
+}
+
+function bell(){
+  const ok='Notification'in window&&(()=>{try{return Notification.permission==='granted'}catch(e){return false}})();
+  $('bell').classList.toggle('on',ok);$('bell').textContent=ok?'Уведомления вкл':'Уведомления';
+}
+$('bell').onclick=async()=>{
+  let r='denied';
+  try{if('Notification'in window)r=await Notification.requestPermission()}catch(e){}
+  bell();
+  if(r==='granted')notify('Готово','Буду поздравлять тебя с каждой отметкой.');
+  else toast('Уведомления не включились','На iPhone сначала добавь приложение на экран «Домой» и открой оттуда. Поздравления всё равно будут всплывать в приложении.');
+};
+
+[['iDay','perDay'],['iPack','perPack'],['iPrice','price']].forEach(([id,k])=>{
+  const el=$(id);el.value=S[k];
+  el.addEventListener('input',()=>{const v=parseFloat(el.value);if(v>0){S[k]=v;save(false);tick()}});
+  el.addEventListener('change',()=>save(true));
+});
+
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+bell();ctl();tick();setInterval(tick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+}
+</script>
+</body>
+</html>
