@@ -14,15 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: тёплый тренер-друг, коротко и по делу, без морали
-   IDEA: дыхательный круг — кольцо-«вдох», которое наполняется до следующей отметки
-   PICTURE: большое кольцо с живым таймером в центре, занимает первый экран
-   COLOUR and TYPE: глубокий ночной синий + свежий воздух (небесный) + коралловый акцент; Unbounded для цифр, Manrope для текста
-   LAYOUT: одна колонка под телефон: таймер → кнопки → экономия → лестница отметок → настройки */
+/* VOICE: бодрый друг-тренер, коротко, без морали
+   IDEA: дыхательный круг, который наполняется до следующего поздравления
+   PICTURE: большое кольцо с живым таймером
+   COLOUR and TYPE: ночной синий, небесный, коралловый акцент; Unbounded + Manrope
+   LAYOUT: таймер → факт → что восстанавливается в организме */
 :root{color-scheme:light dark;
 --bg:light-dark(#eef5fb,#0b1626);--card:light-dark(#ffffff,#12233a);--ink:light-dark(#10243e,#e8f1fa);
 --mute:light-dark(#5b6e85,#8ea3bb);--sky:light-dark(#4fb3e8,#5cc2f2);--deep:#10243e;--acc:#ff6b4a;--line:light-dark(#d6e3ef,#20344f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -43,15 +42,16 @@ h1{font:700 22px/1.05 Unbounded,sans-serif;margin:0}
 .btn{appearance:none;border:0;border-radius:16px;min-height:54px;padding:0 22px;font:700 17px Manrope,sans-serif;cursor:pointer;width:100%}
 .go{background:var(--acc);color:#fff;box-shadow:0 8px 24px #ff6b4a55}
 .ghost{background:transparent;color:#c9daea;border:1px solid #ffffff33;margin-top:10px;min-height:46px;font-size:15px}
-.btn:focus-visible,.bell:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn:focus-visible,.bell:focus-visible,input:focus-visible,.more:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .past{display:block;font-size:14px;color:#a9bdd3;margin-top:12px}
-.past input{margin-top:6px;width:100%;background:#ffffff12;color:#fff;border:1px solid #ffffff33}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.st{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;border:1px solid var(--line)}
-.st b{display:block;font:700 clamp(17px,5vw,22px)/1.1 Unbounded,sans-serif;white-space:nowrap}
-.st span{font-size:13px;color:var(--mute)}
-h2{font:700 18px/1.1 Unbounded,sans-serif;margin:28px 0 12px}
-.ms{list-style:none;margin:0;padding:0;position:relative}
+input{font:16px Manrope,sans-serif;height:44px;border-radius:12px;padding:0 12px;width:100%;margin-top:6px;background:#ffffff12;color:#fff;border:1px solid #ffffff33}
+.best{font-size:14px;color:#a9bdd3;margin-top:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:18px}
+.fact small{font-size:13px;color:var(--mute);font-weight:600}
+.fact p{margin:6px 0 12px;font-size:17px;line-height:1.45;font-weight:600}
+.more{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:600 14px Manrope,sans-serif;cursor:pointer}
+h2{font:700 18px/1.15 Unbounded,sans-serif;margin:28px 0 12px}
+.ms{list-style:none;margin:0;padding:0}
 .ms li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
 .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center}
 .ms li.done .dot{background:var(--sky);border-color:var(--sky)}
@@ -61,12 +61,8 @@ h2{font:700 18px/1.1 Unbounded,sans-serif;margin:28px 0 12px}
 .ms p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .ms .t{font-size:14px;color:var(--mute);white-space:nowrap;text-align:end}
 .ms li:not(.done) h3{color:var(--mute)}
-.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
-.set label{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:10px;font-size:15px}
-input{font:16px Manrope,sans-serif;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
-.best{font-size:14px;color:#a9bdd3;margin-top:12px}
-.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);width:min(92vw,440px);background:var(--card);color:var(--ink);
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-160%);width:min(92vw,440px);background:var(--card);color:var(--ink);
 border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px #0004;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);z-index:9}
 .toast.show{transform:translate(-50%,0)}
 .toast b{display:block;font:700 16px/1.25 Unbounded,sans-serif;margin-bottom:4px}
@@ -82,7 +78,6 @@ border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px
 </style>
 </head>
 <body>
-<script type="application/json" id="st">{"start":null,"perDay":20,"perPack":20,"price":250,"best":0,"notified":[],"ts":0}</script>
 <div class="wrap">
   <section class="hero">
     <div class="top"><h1>Не курю</h1><button class="bell" id="bell" type="button">Уведомления</button></div>
@@ -92,85 +87,127 @@ border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:16px
         <circle class="glow" cx="100" cy="100" r="88" fill="none" stroke="#5cc2f2" stroke-opacity=".25" stroke-width="22" id="halo" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/>
         <circle cx="100" cy="100" r="88" fill="none" stroke="#5cc2f2" stroke-width="14" id="arc" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/>
       </svg>
-      <div class="in" aria-live="off">
+      <div class="in">
         <div class="lbl" id="lbl">без сигарет</div>
-        <div class="big" id="big">0 д</div>
+        <div class="big" id="big">0 дней</div>
         <div class="sub" id="sub">00:00:00</div>
       </div>
     </div>
-    <div class="next" id="next">Нажми старт, когда выкинешь последнюю пачку.</div>
+    <div class="next" id="next"></div>
     <div id="ctl"></div>
     <div class="best" id="best"></div>
   </section>
 
-  <div class="stats">
-    <div class="st"><b id="sCig">0</b><span>сигарет не выкурено</span></div>
-    <div class="st"><b id="sMoney">0 ₽</b><span>сэкономлено</span></div>
-    <div class="st"><b id="sLife">0 ч</b><span>жизни сбережено*</span></div>
+  <div class="fact">
+    <small id="fLbl">Факт</small>
+    <p id="fTxt"></p>
+    <button class="more" id="fMore" type="button">Ещё факт</button>
   </div>
 
-  <h2>Отметки</h2>
+  <h2>Что восстанавливается</h2>
   <ul class="ms" id="ms"></ul>
-  <p class="note">*Грубая оценка популярных подсчётов: около 11 минут на сигарету. Пункты про здоровье — общие ориентиры, у всех по-разному.</p>
-
-  <h2>Настройки</h2>
-  <div class="set">
-    <label for="iDay">Сигарет в день было<input id="iDay" type="number" min="1" max="100" inputmode="numeric"></label>
-    <label for="iPack">Сигарет в пачке<input id="iPack" type="number" min="1" max="50" inputmode="numeric"></label>
-    <label for="iPrice">Цена пачки, ₽<input id="iPrice" type="number" min="1" inputmode="decimal"></label>
-  </div>
-  <p class="note" id="nNote">Уведомления приходят, пока приложение открыто (можно свернуть вкладку). Если оно было закрыто, все поздравления, которые ты пропустил, покажутся при следующем открытии.</p>
+  <p class="note">Сроки примерные и у всех разные. Это общие ориентиры, а не медицинский прогноз.</p>
 </div>
 
 <div class="toast" id="toast" role="status"><b id="tT"></b><span id="tB"></span></div>
 <div class="modal" id="modal"><div class="box">
-  <h3>Сорвался?</h3><p>Бывает у всех. Счётчик начнётся заново, рекорд сохранится. Главное — попробовать снова.</p>
+  <h3>Сорвался?</h3><p>Бывает почти у всех, кто в итоге бросил. Счётчик начнётся заново, рекорд останется. Пробуем снова.</p>
   <div class="row"><button class="btn plain" id="mNo" type="button">Отмена</button><button class="btn go" id="mYes" type="button">Сбросить</button></div>
 </div></div>
 
 <script>
 {
-const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const MIN=6e4,H=36e5,D=864e5;
-const MS=[
- {id:'m20',t:20*MIN,n:'20 минут',h:'Пульс и давление начинают приходить в норму.',c:'Первые 20 минут позади. Хорошее начало!'},
- {id:'h1',t:H,n:'1 час',h:'Самый первый рубеж. Тяга — это волна, она проходит.',c:'Целый час без сигарет. Ты молодец!'},
- {id:'h8',t:8*H,n:'8 часов',h:'Угарного газа в крови становится заметно меньше.',c:'8 часов! Кровь уже чище, чем утром.'},
- {id:'d1',t:D,n:'1 день',h:'Сутки — то, что многие так и не проходят.',c:'Целые сутки без сигарет! Это реально круто.'},
- {id:'d2',t:2*D,n:'2 дня',h:'Вкус и запахи начинают возвращаться.',c:'48 часов! Обрати внимание, как пахнет кофе.'},
- {id:'d3',t:3*D,n:'3 дня',h:'Пик ломки обычно позади, дальше легче.',c:'3 дня! Самое тяжёлое уже за спиной.'},
- {id:'w1',t:7*D,n:'1 неделя',h:'Мозг привыкает жить без никотина.',c:'Неделя без сигарет! Ты сильнее привычки.'},
- {id:'w2',t:14*D,n:'2 недели',h:'Дышать и ходить по лестнице заметно легче.',c:'Две недели! Чувствуешь, как дышится?'},
- {id:'mo1',t:30*D,n:'1 месяц',h:'Кашель и одышка обычно уменьшаются.',c:'Месяц! Посчитай, сколько денег осталось в кармане.'},
- {id:'mo3',t:91*D,n:'3 месяца',h:'Кровообращение и лёгкие заметно в лучшей форме.',c:'3 месяца — это уже новый образ жизни.'},
- {id:'mo6',t:182*D,n:'Полгода',h:'Тяга бывает редко и слабо.',c:'Полгода без сигарет! Огромное достижение.'},
- {id:'y1',t:365*D,n:'1 год',h:'Риск болезней сердца заметно ниже, чем у курящих.',c:'ГОД без сигарет! Ты сделал это. Гордись собой.'}
-];
-const $=id=>document.getElementById(id);
-const def=JSON.parse($('st').textContent);
-let S=def;
-try{const l=JSON.parse(localStorage.getItem('quit-state')||'null');if(l&&(l.ts||0)>=(S.ts||0))S={...def,...l}}catch(e){}
-let art=null;
-if(window.claude&&claude.use)claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+const MIN=6e4,H=36e5,D=864e5,STEP=6*H;
 
-function save(share){
-  S.ts=Date.now();
-  try{localStorage.setItem('quit-state',JSON.stringify(S))}catch(e){}
-  if(share&&art){
-    const json=JSON.stringify(S).replace(/</g,'\\u003c');
-    const html=SRC.replace(/(<script type="application\/json" id="st">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
-    art.publish(html).catch(()=>{});
-  }
-}
+// Этапы восстановления организма
+const ST=[
+ {t:20*MIN,n:'20 минут',h:'Пульс и давление начинают возвращаться к норме.'},
+ {t:2*H,n:'2 часа',h:'Никотина в крови уже примерно вдвое меньше: он быстро выводится.'},
+ {t:8*H,n:'8 часов',h:'Угарного газа в крови стало заметно меньше, кислорода — больше.'},
+ {t:12*H,n:'12 часов',h:'Уровень угарного газа близок к норме. Сердцу легче качать кислород.'},
+ {t:D,n:'1 день',h:'Сосуды меньше спазмируются, сердце работает спокойнее.'},
+ {t:2*D,n:'2 дня',h:'Нервные окончания начинают восстанавливаться: вкус и запахи становятся ярче.'},
+ {t:3*D,n:'3 дня',h:'Никотин почти полностью выведен. Бронхи расслабляются, дышать легче. Обычно это пик ломки, дальше спад.'},
+ {t:7*D,n:'1 неделя',h:'Мозг перестраивается: никотиновые рецепторы постепенно возвращаются к норме.'},
+ {t:14*D,n:'2 недели',h:'Улучшается кровообращение, ходить и подниматься по лестнице становится легче.'},
+ {t:21*D,n:'3 недели',h:'Раздражительность, тревога и проблемы со сном у большинства заметно стихают.'},
+ {t:30*D,n:'1 месяц',h:'Реснички в бронхах восстанавливаются и чистят лёгкие. Временный кашель — это выход мусора.'},
+ {t:60*D,n:'2 месяца',h:'Количество никотиновых рецепторов в мозге приближается к уровню некурящего.'},
+ {t:91*D,n:'3 месяца',h:'Лёгкие работают заметно лучше, выносливость растёт.'},
+ {t:182*D,n:'Полгода',h:'Кашля и одышки обычно гораздо меньше, тяга редкая и слабая.'},
+ {t:365*D,n:'1 год',h:'Риск ишемической болезни сердца примерно вдвое ниже, чем у курящего.'}
+];
+
+// Поздравления каждые 6 часов: {t} — сколько уже прошло
+const MSG=[
+ 'Уже {t} без сигарет. Ты сильнее, чем думал!',
+ '{t} чистого воздуха. Так держать!',
+ 'Есть {t}! Каждый час без сигарет — твоя победа.',
+ 'Опа, {t}! Организм уже говорит тебе спасибо.',
+ '{t} — и ни одной затяжки. Красава!',
+ 'Тяга — это волна на пару минут. Ты переждал уже {t}.',
+ '{t}! Ты не «пытаешься бросить», ты уже не куришь.',
+ 'Ещё 6 часов в копилку. Итого {t}!',
+ '{t} позади. Дыши глубже — это теперь твой воздух.',
+ 'Сигареты проигрывают тебе уже {t} подряд.',
+ '{t}! Мозг перенастраивается, и ты ему помогаешь.',
+ 'Огонь, {t}! Только не сигаретный.',
+ '{t} без никотина. Ты держишь удар как боец.',
+ 'Знаешь, что сложнее всего? Начать. А у тебя уже {t}.',
+ '{t}. Каждый новый отрезок легче предыдущего.',
+ 'Пока ты занимался делами, прошло {t}. Без сигарет!',
+ '{t}! Привычка слабеет, ты — нет.',
+ 'Ещё одна отметка: {t}. Ты реально это делаешь.',
+ '{t} — пусть это будет самый скучный рекорд, который ты бьёшь каждый день.',
+ 'Мощно: {t}. Выпей воды, потянись, ты заслужил.',
+ '{t}. Где-то сейчас пачка грустит без тебя. И пусть.',
+ 'Твоё тело восстанавливается прямо сейчас. Уже {t}.',
+ '{t}! Если тянет — сделай 10 глубоких вдохов. Работает.',
+ 'Опять ты молодец: {t} без сигарет.',
+ '{t}. Каждая некуренная сигарета — плюс тебе.',
+ 'Бодрое напоминание: ты не куришь уже {t}!',
+ '{t} — это не случайность, это твой выбор.',
+ 'Сигарета обещает расслабить, но врёт. А ты держишься уже {t}.',
+ '{t}! Запомни это чувство — ты справляешься.',
+ 'Ещё шесть часов свободы. Всего {t}!',
+ '{t}. Лёгкие работают, сердце отдыхает, ты рулишь.',
+ 'Вот это выдержка: {t}! Продолжаем.'
+];
+
+// Общие факты
+const FACTS=[
+ 'Приступ тяги обычно длится всего 3–5 минут. Займись чем-то — и он пройдёт сам.',
+ 'В табачном дыме больше 7000 химических веществ, десятки из них вызывают рак.',
+ 'Никотин долетает до мозга примерно за 10 секунд после затяжки — поэтому привычка такая цепкая.',
+ 'После отказа кофеин выводится медленнее: тот же кофе бодрит сильнее. Если трясёт — пей меньше.',
+ 'Аппетит растёт, потому что никотин его подавлял, а вкус возвращается. Держи под рукой орехи или фрукты.',
+ 'Странный сон в первые недели — это нормально: мозг перестраивает рецепторы.',
+ 'Раздражительность после отказа временная и обычно уходит за 2–4 недели.',
+ 'Глубокое медленное дыхание и стакан холодной воды реально снижают тягу.',
+ 'Через 2–5 лет риск инсульта может снизиться до уровня некурящего.',
+ 'Примерно через 10 лет риск рака лёгких становится вдвое ниже, чем у курящего.',
+ 'Курение сужает сосуды. Без него к коже приходит больше кислорода — цвет лица улучшается.',
+ 'Тягу часто включают привычные ситуации: кофе, перерыв, после еды. Смени ритуал — станет легче.',
+ 'Никотин даёт выброс дофамина, а потом откат. Без него настроение со временем становится ровнее.',
+ 'Большинство бросивших пробовали несколько раз. Срыв — не провал, а часть пути.'
+];
+
+const $=id=>document.getElementById(id);
+let S={start:null,best:0,six:0,ms:[]};
+try{const l=JSON.parse(localStorage.getItem('ne-kuryu')||'null');if(l)S={...S,...l}}catch(e){}
+const save=()=>{try{localStorage.setItem('ne-kuryu',JSON.stringify(S))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
-const fmtN=n=>Math.floor(n).toLocaleString('ru-RU');
-function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m==1?a:c}
+function pl(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m==1?a:c}
 function dur(ms){
   const d=Math.floor(ms/D),h=Math.floor(ms%D/H),m=Math.floor(ms%H/MIN);
-  if(d)return d+' '+plural(d,'день','дня','дней')+(h?' '+h+' ч':'');
-  if(h)return h+' ч'+(m?' '+m+' мин':'');
+  if(d)return d+' '+pl(d,'день','дня','дней')+(h?' '+h+' '+pl(h,'час','часа','часов'):'');
+  if(h)return h+' '+pl(h,'час','часа','часов')+(m?' '+m+' мин':'');
   return Math.max(1,m)+' мин';
 }
+const el=()=>S.start?Date.now()-S.start:0;
+const stage=e=>[...ST].reverse().find(s=>s.t<=e);
+const nextStage=e=>ST.find(s=>s.t>e);
+const msgFor=k=>MSG[(k*7+3)%MSG.length];
 
 function ctl(){
   const c=$('ctl');
@@ -184,98 +221,93 @@ function ctl(){
     $('bGo').onclick=()=>{
       const v=$('iPast').value,t=v?new Date(v).getTime():Date.now();
       S.start=Math.min(t,Date.now());
-      S.notified=MS.filter(m=>Date.now()-S.start>=m.t).map(m=>m.id);
-      save(true);ctl();tick();
-      toast('Поехали!','Счётчик запущен. Первое поздравление — через '+dur(nextM(Date.now()-S.start).t-(Date.now()-S.start))+'.');
+      const e=el();S.six=Math.floor(e/STEP);S.ms=ST.filter(s=>s.t<=e).map(s=>s.t);
+      save();ctl();tick(true);
+      toast('Поехали!','Таймер запущен. Поздравлять буду каждые 6 часов, плюс на важных отметках.');
     };
   }
   $('best').textContent=S.best?'Рекорд: '+dur(S.best):'';
 }
 $('mNo').onclick=()=>$('modal').classList.remove('show');
 $('mYes').onclick=()=>{
-  const e=Date.now()-S.start;if(e>S.best)S.best=e;
-  S.start=null;S.notified=[];save(true);$('modal').classList.remove('show');ctl();tick();
+  const e=el();if(e>S.best)S.best=e;
+  S.start=null;S.six=0;S.ms=[];save();$('modal').classList.remove('show');ctl();tick(true);
 };
 
-const nextM=e=>MS.find(m=>m.t>e)||null;
+let fi=Math.floor(Math.random()*FACTS.length),showStage=true;
+function fact(){
+  const e=el(),s=S.start&&stage(e);
+  if(showStage&&s){$('fLbl').textContent='Сейчас в организме · '+s.n;$('fTxt').textContent=s.h}
+  else{$('fLbl').textContent='Факт';$('fTxt').textContent=FACTS[fi]}
+}
+$('fMore').onclick=()=>{if(!showStage||!S.start)fi=(fi+1)%FACTS.length;showStage=false;fact()};
+
 function renderMs(e){
-  const nx=S.start?nextM(e):null;
-  $('ms').innerHTML=MS.map(m=>{
-    const done=S.start&&e>=m.t,cur=nx&&nx.id==m.id;
-    const tt=done?'✓ '+new Date(S.start+m.t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):cur?'через '+dur(m.t-e):'';
-    return '<li class="'+(done?'done':cur?'cur':'')+'"><span class="dot"></span><div><h3>'+m.n+'</h3><p>'+m.h+'</p></div><span class="t">'+tt+'</span></li>';
+  const nx=S.start?nextStage(e):null;
+  $('ms').innerHTML=ST.map(s=>{
+    const done=S.start&&e>=s.t,cur=nx&&nx.t==s.t;
+    const tt=done?'✓':cur?'через '+dur(s.t-e):'';
+    return '<li class="'+(done?'done':cur?'cur':'')+'"><span class="dot"></span><div><h3>'+s.n+'</h3><p>'+s.h+'</p></div><span class="t">'+tt+'</span></li>';
   }).join('');
 }
 
-let lastMsKey='';
-function tick(){
-  const e=S.start?Date.now()-S.start:0;
-  const d=Math.floor(e/D);
-  $('big').textContent=d+' '+plural(d,'день','дня','дней');
+let lastKey='';
+function tick(force){
+  const e=el(),d=Math.floor(e/D);
+  $('big').textContent=d+' '+pl(d,'день','дня','дней');
   $('sub').textContent=pad(Math.floor(e%D/H))+':'+pad(Math.floor(e%H/MIN))+':'+pad(Math.floor(e%MIN/1e3));
   $('lbl').textContent=S.start?'без сигарет':'таймер не запущен';
-  const nx=S.start?nextM(e):null,prev=nx?[...MS].reverse().find(m=>m.t<=e):null;
-  const p=!S.start?0:nx?(e-(prev?prev.t:0))/(nx.t-(prev?prev.t:0)):1;
-  const off=553*(1-Math.min(1,Math.max(0,p)));
+  const p=S.start?(e%STEP)/STEP:0,off=553*(1-p);
   $('arc').setAttribute('stroke-dashoffset',off);$('halo').setAttribute('stroke-dashoffset',off);
-  if(S.start)$('next').innerHTML=nx?'До отметки <b>'+nx.n+'</b> — '+dur(nx.t-e):'<b>Все отметки взяты.</b> Легенда.';
-  else $('next').textContent='Нажми старт, когда выкинешь последнюю пачку.';
-  const cig=e/D*S.perDay;
-  $('sCig').textContent=fmtN(cig);
-  $('sMoney').textContent=fmtN(cig/S.perPack*S.price)+' ₽';
-  const life=cig*11;
-  $('sLife').textContent=life<60*24?fmtN(life/60)+' ч':fmtN(life/1440)+' д';
-  const key=(nx?nx.id:'end')+'|'+Math.floor(e/MIN);
-  if(key!==lastMsKey){lastMsKey=key;renderMs(e)}
-  if(S.start){
-    const fresh=MS.filter(m=>e>=m.t&&!S.notified.includes(m.id));
-    if(fresh.length){
-      fresh.forEach(m=>S.notified.push(m.id));save(false);
-      const m=fresh[fresh.length-1];
-      const title=fresh.length>1?'Пока тебя не было: '+m.n+'!':m.n+' без сигарет!';
-      notify(title,m.c);
-    }
+  $('next').innerHTML=S.start?'Следующее поздравление через <b>'+dur(STEP-e%STEP)+'</b>':'Нажми старт, когда выкинешь последнюю сигарету.';
+  const key=Math.floor(e/MIN)+'|'+!!S.start;
+  if(force||key!==lastKey){lastKey=key;renderMs(e);fact()}
+  if(!S.start)return;
+  // важные ранние отметки (до 6 часов)
+  const early=ST.filter(s=>s.t<STEP&&s.t<=e&&!S.ms.includes(s.t));
+  if(early.length){early.forEach(s=>S.ms.push(s.t));save();const s=early[early.length-1];notify(s.n+' без сигарет!',s.h)}
+  // каждые 6 часов
+  const k=Math.floor(e/STEP);
+  if(k>S.six){
+    const missed=k-S.six>1;S.six=k;save();
+    const t=dur(k*STEP),s=stage(e);
+    const title=missed?'Пока тебя не было: '+t+'!':msgFor(k).replace('{t}',t);
+    const body=(missed?msgFor(k).replace('{t}',t)+' ':'')+(s?s.h:'');
+    notify(title,body);showStage=true;fact();
   }
 }
 
-let tq=[],tBusy=false;
-function toast(t,b){tq.push([t,b]);if(!tBusy)nextToast()}
+let tq=[],busy=false;
+function toast(t,b){tq.push([t,b]);if(!busy)nextToast()}
 function nextToast(){
-  const x=tq.shift();if(!x){tBusy=false;return}
-  tBusy=true;$('tT').textContent=x[0];$('tB').textContent=x[1];
-  const el=$('toast');el.classList.add('show');
-  setTimeout(()=>{el.classList.remove('show');setTimeout(nextToast,500)},5500);
+  const x=tq.shift();if(!x){busy=false;return}
+  busy=true;$('tT').textContent=x[0];$('tB').textContent=x[1];
+  const t=$('toast');t.classList.add('show');
+  setTimeout(()=>{t.classList.remove('show');setTimeout(nextToast,500)},6500);
 }
 function notify(t,b){
   toast(t,b);
   try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}
   try{if('Notification'in window&&Notification.permission==='granted'){
-    if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'quit-'+Date.now(),vibrate:[120,80,120]})).catch(()=>{try{new Notification(t,{body:b})}catch(e){}});
+    if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'q'+Date.now()})).catch(()=>{try{new Notification(t,{body:b})}catch(e){}});
     else new Notification(t,{body:b});
   }}catch(e){}
 }
-
 function bell(){
-  const ok='Notification'in window&&(()=>{try{return Notification.permission==='granted'}catch(e){return false}})();
+  let ok=false;try{ok='Notification'in window&&Notification.permission==='granted'}catch(e){}
   $('bell').classList.toggle('on',ok);$('bell').textContent=ok?'Уведомления вкл':'Уведомления';
 }
 $('bell').onclick=async()=>{
   let r='denied';
   try{if('Notification'in window)r=await Notification.requestPermission()}catch(e){}
   bell();
-  if(r==='granted')notify('Готово','Буду поздравлять тебя с каждой отметкой.');
-  else toast('Уведомления не включились','На iPhone сначала добавь приложение на экран «Домой» и открой оттуда. Поздравления всё равно будут всплывать в приложении.');
+  if(r==='granted')notify('Готово!','Буду поздравлять каждые 6 часов и рассказывать, что восстанавливается в организме.');
+  else toast('Уведомления не включились','На iPhone сначала добавь приложение на экран «Домой» и открой его оттуда. В самом приложении поздравления всё равно будут.');
 };
 
-[['iDay','perDay'],['iPack','perPack'],['iPrice','price']].forEach(([id,k])=>{
-  const el=$(id);el.value=S[k];
-  el.addEventListener('input',()=>{const v=parseFloat(el.value);if(v>0){S[k]=v;save(false);tick()}});
-  el.addEventListener('change',()=>save(true));
-});
-
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-bell();ctl();tick();setInterval(tick,1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+bell();ctl();tick(true);setInterval(tick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
 }
 </script>
 </body>
